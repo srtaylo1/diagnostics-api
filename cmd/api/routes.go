@@ -2,11 +2,13 @@ package main
 
 import(
 	"net/http"
+	"github.com/julienschmidt/httprouter"
 )
 
-func (app *application) routes() (*http.ServeMux, error){
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /v1/healthcheck", app.healthcheckHandler)
-	mux.HandleFunc("GET /v1/info", app.infoHandler)
-	return mux, nil
+func (app *application) routes() (http.Handler, error){
+	router := httprouter.New()
+	router.HandlerFunc(http.MethodGet, "/v1/healthcheck", app.healthcheckHandler)
+	router.HandlerFunc(http.MethodGet, "/v1/info", app.infoHandler)
+	router.HandlerFunc(http.MethodGet, "/v1/healthcheck/check/:id", app.healthcheckByIDHandler)
+	return router, nil
 }
