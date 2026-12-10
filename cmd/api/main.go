@@ -7,24 +7,21 @@ import (
 	"os"
 )
 
-
-
 const version = "1.0.0"
 
-
-type config struct{
-	port int 
-	env string
+type config struct {
+	port int
+	env  string
 }
 
-type application struct{
+type application struct {
 	config config
 	logger *slog.Logger
 }
 
-func main(){
+func main() {
 	portPtr := flag.Int("port", 4000, "Server initial port")
-	envPtr := flag.String("env","development", "System Environment")
+	envPtr := flag.String("env", "development", "System Environment")
 
 	flag.Parse()
 
@@ -32,7 +29,7 @@ func main(){
 
 	configPtr := &config{
 		port: *portPtr,
-		env: *envPtr,
+		env:  *envPtr,
 	}
 
 	appPtr := &application{

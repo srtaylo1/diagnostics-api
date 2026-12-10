@@ -1,11 +1,11 @@
 package main
 
-import(
-	"net/http"
+import (
 	"github.com/julienschmidt/httprouter"
+	"net/http"
 )
 
-func (app *application) routes() (http.Handler, error){
+func (app *application) routes() (http.Handler, error) {
 	router := httprouter.New()
 	router.HandlerFunc(http.MethodGet, "/v1/healthcheck", app.healthcheckHandler)
 	router.HandlerFunc(http.MethodGet, "/v1/info", app.infoHandler)

@@ -21,18 +21,18 @@ func (app *application) healthcheckHandler(w http.ResponseWriter, r *http.Reques
 	fmt.Fprintf(w, "status: available\nenv: %s\nversion: %s\n", app.config.env, version)
 }
 
-func (app *application) healthcheckByIDHandler(w http.ResponseWriter, r *http.Request){
+func (app *application) healthcheckByIDHandler(w http.ResponseWriter, r *http.Request) {
 	params := httprouter.ParamsFromContext(r.Context())
 
 	id, err := strconv.Atoi(params.ByName("id"))
 	if err != nil || id < 1 {
-		http.Error(w, "Invalid id", 400)
-        return
-    }
+		app.genericErrorHandler(w, http.StatusBadRequest, "Input is NaN")
+		return
+	}
 	healthcheck, ok := HealthCheckList[id]
-	if !ok{
-		http.NotFound(w, r)
-        return
+	if !ok {
+		app.genericErrorHandler(w, http.StatusNotFound, "Wasn't able to find healthcheck entry")
+		return
 	}
 	w.WriteHeader(http.StatusOK)
 	fmt.Fprintf(w, "Diagnostic check for id: %d, resource: %s", id, healthcheck)
